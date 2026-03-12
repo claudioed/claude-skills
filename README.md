@@ -56,6 +56,25 @@ Scans Java projects for vulnerable, outdated, unused, and duplicate dependencies
 
 ---
 
+### java-mutation-test
+
+Helps Java 21 developers adopt and optimize mutation testing using PITest.
+
+**Triggers**: "set up mutation testing", "add PITest", "mutation testing too slow", "improve PITest configuration", "add mutation testing to CI", "mutation testing for PRs", "analyze surviving mutants", "improve test quality with mutation testing"
+
+**What it does**:
+- Detects existing PITest configuration, test framework, and project structure
+- Provides complete Maven + Gradle setup for PITest with JUnit 5 on Java 21
+- Selects optimal mutation operators (STRONGER group recommended)
+- Optimizes performance: incremental analysis, threading, exclusions, PR-scoped analysis
+- CI/CD integration with tiered approach (PR-scoped + nightly full analysis)
+- Guides analysis of surviving mutants with actionable fix patterns
+- Java 21-aware: handles records, sealed classes, pattern matching, virtual threads
+
+**Supports**: Java 21 projects with Maven or Gradle, JUnit 5
+
+---
+
 ## Installation
 
 ### Claude Code (CLI)
@@ -70,6 +89,7 @@ git clone https://github.com/claudioed/claude-skills.git
 cp -r claude-skills/spring-bootstrap-optimizer ~/.claude/skills/
 cp -r claude-skills/java17-2-21-migration ~/.claude/skills/
 cp -r claude-skills/java-dependency-auditor ~/.claude/skills/
+cp -r claude-skills/java-mutation-test ~/.claude/skills/
 ```
 
 ### Claude.ai
@@ -107,12 +127,14 @@ These skills are designed to complement each other:
 
 | Scenario | Skills to Use |
 |---|---|
-| Modernize a Spring Boot 2.x app | `java-dependency-auditor` → `java17-2-21-migration` → `spring-bootstrap-optimizer` |
+| Modernize a Spring Boot 2.x app | `java-dependency-auditor` → `java17-2-21-migration` → `spring-bootstrap-optimizer` → `java-mutation-test` |
 | Secure and clean up dependencies | `java-dependency-auditor` |
 | Speed up microservice startup | `spring-bootstrap-optimizer` |
 | Adopt Java 21 virtual threads | `java17-2-21-migration` |
+| Validate test quality with mutation testing | `java-mutation-test` |
+| Full modernization pipeline | `java-dependency-auditor` → `java17-2-21-migration` → `spring-bootstrap-optimizer` → `java-mutation-test` |
 
-Recommended order for a full modernization: audit dependencies first, then migrate versions, then optimize performance.
+Recommended order for a full modernization: audit dependencies first, then migrate versions, optimize performance, and finally validate test quality with mutation testing.
 
 ---
 
